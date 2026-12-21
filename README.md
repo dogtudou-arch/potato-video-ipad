@@ -11,3 +11,5 @@
 将本目录作为 GitHub 仓库根目录提交。每次推送会在 macOS GitHub Actions 运行 `.github/workflows/build-ipa.yml`，上传 `PotatoVideo-iPad-unsigned-ipa` 构建产物。解压后得到 `PotatoVideo-iPad-unsigned.ipa`，需要自行签名安装。此工程使用独立包名 `org.libretv.mobile.ipad`，可与 iPhone 版区分。
 
 当前 Windows 环境没有 Xcode，需以 macOS 上的 Xcode 或 Actions 构建结果验证实际设备运行。
+
+1.6.0 的铃铛打开「消息与更新」。在「推送与更新」查看当前版本、手动检查更新或展开公告，在「与开发者对话」收发文字。更新可选，界面不展示设备号。
