@@ -20,13 +20,13 @@ struct Watched: Identifiable, Codable {
     @Published private(set) var recent: [Watched] = (try? JSONDecoder().decode([Watched].self,
         from: UserDefaults.standard.data(forKey: LocalLibrary.key) ?? Data())) ?? []
     func offset(_ video: Video, _ episode: Episode) -> Double {
-        guard let last = recent.first(where: { $0.id == video.id }),
-              last.episode.name == episode.name, !last.finished else { return 0 }
+        guard let last = recent.first(where: { $0.video.id == video.id || VideoGroup.sameWork($0.video, video) }),
+              !last.finished, VideoGroup.matchingEpisode(episode, in: [last.episode]) != nil else { return 0 }
         return last.seconds
     }
     func save(_ video: Video, _ episode: Episode, _ seconds: Double, _ duration: Double) {
         let item = Watched(video: video, episode: episode, seconds: seconds, duration: duration)
-        recent = [item] + recent.filter { $0.id != video.id }.prefix(99)
+        recent = [item] + recent.filter { $0.id != video.id && !VideoGroup.sameWork($0.video, video) }.prefix(99)
         persist()
     }
     func remove(_ id: String? = nil) {
@@ -441,6 +441,6 @@ struct DownloadList: View {
             Button("移除", role: .destructive) { downloads.remove(item) }
             Button("返回", role: .cancel) {}
         } message: { item in Text(item.video.title + " · " + item.episode.name + ((item.copies ?? []).isEmpty ? "" : "（含全部副本）")) }
-        .fullScreenCover(item: $playing) { row in PlayerScreen(video: row.video, episode: row.episode, offlineOnly: true) }
+        .fullScreenCover(item: $playing) { row in PlayerScreen(video: row.video, episode: row.episode, download: row) }
     }
 }
