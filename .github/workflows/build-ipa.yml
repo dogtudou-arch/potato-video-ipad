@@ -11,6 +11,12 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Test domain models, local storage and screen state
+        run: bash Tests/run-video-groups.sh
+
+      - name: Test playback session, HLS and AVPlayer recovery
+        run: bash Tests/run-playback.sh
+
       - name: Build iPad app without a distribution signature
         run: |
           set -euo pipefail
